@@ -1,0 +1,229 @@
+import React from 'react';
+import { Calendar, MapPin, Users, Building, ExternalLink } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
+import sculptureParkImage from 'figma:asset/72670e0ce9d4b0dc45a9594d5fa8a948e00f57b4.png';
+import sculptureParkLogo from 'figma:asset/0d9839441a29e8f5b547f7c0d2354d2de4358cde.png';
+
+export function SculptureParkPage() {
+  return (
+    <section className="pt-32 pb-24 px-6 md:px-12 bg-white min-h-screen">
+      <div className="container mx-auto max-w-6xl">
+        {/* Header */}
+        <div className="mb-16">
+          <div className="flex items-start gap-8 mb-8">
+            <img 
+              src={sculptureParkLogo} 
+              alt="The Sculpture Park Logo" 
+              className="w-32 h-32 object-contain"
+            />
+            <div className="flex-1">
+              <span className="text-xs font-bold tracking-[0.2em] text-gray-500 uppercase block mb-4">Major Initiative</span>
+              <h1 className="text-5xl lg:text-6xl font-light mb-6 text-gray-900">The Sculpture Park</h1>
+              <p className="text-xl text-gray-600 max-w-3xl font-light leading-relaxed mb-6">
+                A landmark public-private partnership creating unique dialogue between contemporary
+                art and historic architecture in Rajasthan's heritage sites.
+              </p>
+              <a 
+                href="https://www.thesculpturepark.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.15em] text-black hover:text-[#0000FF] transition-colors"
+              >
+                Visit Official Website <ExternalLink size={16} />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Hero Image */}
+        <div className="relative h-[400px] md:h-[600px] overflow-hidden shadow-lg mb-16 rounded-lg">
+          <img
+            src={sculptureParkImage}
+            alt="The Sculpture Park at Jaigarh Fort"
+            className="w-full h-full object-cover"
+          />
+        </div>
+
+        {/* Tabs */}
+        <Tabs defaultValue="founding" className="mb-16">
+          <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 mb-8">
+            <TabsTrigger value="founding" className="font-semibold uppercase tracking-[0.1em] text-xs">Founding</TabsTrigger>
+            <TabsTrigger value="evolution" className="font-semibold uppercase tracking-[0.1em] text-xs">Evolution</TabsTrigger>
+            <TabsTrigger value="impact" className="font-semibold uppercase tracking-[0.1em] text-xs">Impact</TabsTrigger>
+            <TabsTrigger value="support" className="font-semibold uppercase tracking-[0.1em] text-xs">Support</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="founding" className="space-y-6">
+            <div className="bg-gray-50 p-8 md:p-10 rounded-lg">
+              <div className="flex items-start gap-4 mb-4">
+                <Calendar className="text-gray-600 flex-shrink-0 mt-1" size={24} />
+                <div>
+                  <h2 className="text-3xl font-semibold mb-4 text-gray-900">Founding</h2>
+                  <p className="text-gray-700 mb-4 leading-relaxed text-lg">
+                    The Sculpture Park was founded on <strong>December 10, 2017</strong>, through
+                    a landmark public-private partnership between the Saat Saath Arts Foundation
+                    and the Government of Rajasthan.
+                  </p>
+                  <p className="text-gray-700 leading-relaxed text-lg">
+                    Its mission is to create a unique dialogue between contemporary art and
+                    historic architecture, making art accessible to a wider public and promoting
+                    India's rich heritage. By placing cutting-edge sculptures within a historical
+                    palace, the park aims to boost cultural tourism and foster a deeper
+                    appreciation for artistic innovation.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="evolution" className="space-y-6">
+            <div className="bg-gray-50 p-8 md:p-10 rounded-lg">
+              <div className="flex items-start gap-4 mb-6">
+                <MapPin className="text-gray-600 flex-shrink-0 mt-1" size={24} />
+                <div>
+                  <h2 className="text-3xl font-semibold mb-4 text-gray-900">Historical Development</h2>
+                  <p className="text-gray-700 mb-8 leading-relaxed text-lg">
+                    Since its inception, The Sculpture Park has evolved significantly,
+                    establishing itself as a cornerstone of contemporary art in Rajasthan.
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-6">
+                <div className="border-l-4 border-black pl-6">
+                  <h3 className="text-xl font-semibold mb-2 text-gray-900">January 2025: Jaigarh Palace</h3>
+                  <p className="text-gray-700 leading-relaxed">
+                    The park is hosted at the historic Jaigarh Palace, establishing its reputation as a dynamic platform for contemporary sculpture, expanding its scope in collaboration with the Jaipur Centre for Art (JCA).
+                  </p>
+                </div>
+
+                <div className="border-l-4 border-black pl-6">
+                  <h3 className="text-xl font-semibold mb-2 text-gray-900">Exhibitions & Programs</h3>
+                  <p className="text-gray-700 leading-relaxed">
+                    Five major annual exhibitions, each curated by Peter Nagy, featuring a
+                    diverse roster of leading Indian and international artists.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="impact" className="space-y-6">
+            <div className="bg-gray-50 p-8 md:p-10 rounded-lg">
+              <div className="flex items-start gap-4">
+                <Users className="text-gray-600 flex-shrink-0 mt-1" size={24} />
+                <div>
+                  <h2 className="text-3xl font-semibold mb-4 text-gray-900">Contemporary Impact</h2>
+                  <p className="text-gray-700 mb-4 leading-relaxed text-lg">
+                    The Sculpture Park is significantly impacting the contemporary art world by
+                    democratizing the art experience. By moving art out of the conventional
+                    "white cube" gallery and into a magnificent public heritage site, it has
+                    engaged millions of visitors who might not otherwise visit a contemporary art
+                    museum.
+                  </p>
+                  <p className="text-gray-700 mb-8 leading-relaxed text-lg">
+                    This initiative has successfully positioned Jaipur as a vital hub in the
+                    global art landscape and has set a precedent for future public art projects
+                    across India, seamlessly blending the nation's past and present.
+                  </p>
+                  <div className="grid md:grid-cols-3 gap-6 mt-8">
+                    <div className="text-center p-6 bg-white rounded-lg">
+                      <p className="text-4xl font-semibold mb-2 text-gray-900">5</p>
+                      <p className="text-gray-600 font-semibold uppercase tracking-[0.1em] text-xs">Annual Exhibitions</p>
+                    </div>
+                    <div className="text-center p-6 bg-white rounded-lg">
+                      <p className="text-4xl font-semibold mb-2 text-gray-900">Millions</p>
+                      <p className="text-gray-600 font-semibold uppercase tracking-[0.1em] text-xs">Visitors Engaged</p>
+                    </div>
+                    <div className="text-center p-6 bg-white rounded-lg">
+                      <p className="text-4xl font-semibold mb-2 text-gray-900">2</p>
+                      <p className="text-gray-600 font-semibold uppercase tracking-[0.1em] text-xs">Heritage Sites</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="support" className="space-y-6">
+            <div className="bg-gray-50 p-8 md:p-10 rounded-lg">
+              <div className="flex items-start gap-4 mb-6">
+                <Building className="text-gray-600 flex-shrink-0 mt-1" size={24} />
+                <div>
+                  <h2 className="text-3xl font-semibold mb-4 text-gray-900">Support and Funding</h2>
+                  <p className="text-gray-700 mb-8 leading-relaxed text-lg">
+                    The park's continued growth and success are made possible by its unique and
+                    robust public-private partnership model.
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-6">
+                <div className="p-6 bg-white rounded-lg">
+                  <h3 className="text-xl font-semibold mb-3 text-gray-900">Government Support</h3>
+                  <p className="text-gray-700 leading-relaxed">
+                    The Government of Rajasthan provides the heritage venues and logistical
+                    support.
+                  </p>
+                </div>
+
+                <div className="p-6 bg-white rounded-lg">
+                  <h3 className="text-xl font-semibold mb-3 text-gray-900">Corporate and Private Funding</h3>
+                  <p className="text-gray-700 leading-relaxed">
+                    Generous donations and partnerships with corporate sponsors (such as INOX
+                    and Borosil for the 5th edition) and private individuals are crucial for its
+                    operation.
+                  </p>
+                </div>
+
+                <div className="p-6 bg-white rounded-lg">
+                  <h3 className="text-xl font-semibold mb-3 text-gray-900">Gallery Partnerships</h3>
+                  <p className="text-gray-700 leading-relaxed">
+                    Leading national and international galleries support the participation of
+                    their artists, contributing to the high caliber of the exhibitions.
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-gray-600 mt-8 italic leading-relaxed">
+                This collaborative funding structure ensures the foundation can continue its
+                mission of nurturing artistic innovation in a public, non-commercial space.
+              </p>
+            </div>
+          </TabsContent>
+        </Tabs>
+
+        {/* Google Maps Integration */}
+        <div className="border-t border-gray-200 pt-16 mt-16">
+          <h2 className="text-3xl font-semibold mb-8 text-gray-900">Visit Us</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-gray-50 p-8 rounded-lg">
+              <h3 className="text-xl font-semibold mb-4 text-gray-900">Jaigarh Fort</h3>
+              <p className="text-gray-600 mb-6 leading-relaxed">Current venue for The Sculpture Park's fifth edition.</p>
+              <div className="aspect-video bg-gray-200 mb-4 rounded overflow-hidden">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3557.5666890580544!2d75.81512897549344!3d26.98493147669896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db5c6a2b8f9af%3A0x1c7c4b3c6c5c6c5c!2sJaigarh%20Fort!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <a 
+                href="https://www.google.com/maps/dir/?api=1&destination=Jaigarh+Fort+Jaipur" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.15em] text-black hover:text-[#0000FF] transition-colors"
+              >
+                Get Directions <ExternalLink size={14} />
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

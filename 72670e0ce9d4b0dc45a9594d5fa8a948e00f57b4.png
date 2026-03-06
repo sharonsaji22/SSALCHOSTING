@@ -1,0 +1,183 @@
+import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import bikanerHeroImage from 'figma:asset/6a9609d5a107ae9ba4e8027c0a1c8255479b33e9.png';
+import sculptureJaipurImage from 'figma:asset/db583c13ae03ba07d79b368f666df903cf1b62fa.png';
+import aparajitaJainImage from 'figma:asset/f3fce4aadf8f123b47ac24722c3af27c7894805b.png';
+import vidishaAggarwalImage from 'figma:asset/f3355c8a000f045ca39c0561cf4d79d91b16c41b.png';
+
+const heroSlides = [
+  {
+    id: 0,
+    image: bikanerHeroImage,
+    title: "Conjectures on a Paper Sky",
+    subtitle: "Jitish Kallat at Bikaner House, New Delhi",
+    ctaText: "Learn More",
+    ctaLink: "/programs/conjectures-paper-sky",
+  },
+  {
+    id: 1,
+    image: sculptureJaipurImage, 
+    title: "The Sculpture Park Jaipur",
+    subtitle: "A long-term public art project at Jaigarh Palace",
+    ctaText: "Visit Sculpture Park",
+    ctaLink: "https://www.thesculpturepark.org/",
+    isExternal: true
+  }
+];
+
+export function HomePage() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
+  };
+
+  const slide = heroSlides[currentSlide];
+
+  return (
+    <>
+      {/* Hero Section */}
+      <div className="relative h-screen w-full overflow-hidden">
+        {/* Hero Slideshow */}
+        <div className="absolute inset-0">
+          <img
+            src={slide.image}
+            alt={slide.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/40" />
+        </div>
+
+        {/* Content Overlay */}
+        <div className="relative h-full flex flex-col justify-end pb-24 px-6 md:px-12 text-white">
+          <div className="container mx-auto max-w-6xl">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-light mb-4 max-w-4xl leading-tight">
+              {slide.title}
+            </h1>
+            <p className="text-xl md:text-2xl mb-8 max-w-2xl font-light">
+              {slide.subtitle}
+            </p>
+            {slide.isExternal ? (
+              <a
+                href={slide.ctaLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block px-8 py-4 bg-white text-black hover:bg-white/90 transition-colors font-semibold uppercase tracking-[0.1em] text-sm"
+              >
+                {slide.ctaText}
+              </a>
+            ) : (
+              <a
+                href={slide.ctaLink}
+                className="inline-block px-8 py-4 bg-white text-black hover:bg-white/90 transition-colors font-semibold uppercase tracking-[0.1em] text-sm"
+              >
+                {slide.ctaText}
+              </a>
+            )}
+          </div>
+        </div>
+
+        {/* Navigation Controls */}
+        <button
+          onClick={prevSlide}
+          className="absolute left-6 md:left-12 top-1/2 -translate-y-1/2 p-3 bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white transition-all"
+          aria-label="Previous slide"
+        >
+          <ChevronLeft size={32} />
+        </button>
+        <button
+          onClick={nextSlide}
+          className="absolute right-6 md:right-12 top-1/2 -translate-y-1/2 p-3 bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white transition-all"
+          aria-label="Next slide"
+        >
+          <ChevronRight size={32} />
+        </button>
+
+        {/* Slide Indicators */}
+        <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 flex gap-2">
+          {heroSlides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentSlide(index)}
+              className={`w-2 h-2 rounded-full transition-all ${
+                index === currentSlide ? 'bg-white w-8' : 'bg-white/50'
+              }`}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Vision & Mission Section */}
+      <section className="py-24 px-6 md:px-12 bg-gray-50">
+        <div className="container mx-auto max-w-6xl">
+          <div className="grid md:grid-cols-2 gap-12 md:gap-16">
+            <div className="space-y-6">
+              <span className="text-xs font-bold tracking-[0.2em] text-gray-500 uppercase block">Our Vision</span>
+              <h2 className="text-4xl md:text-5xl font-light leading-tight text-gray-900">
+                To create the India we believe in.
+              </h2>
+            </div>
+            <div className="space-y-6">
+              <span className="text-xs font-bold tracking-[0.2em] text-gray-500 uppercase block">Our Mission</span>
+              <h2 className="text-4xl md:text-5xl font-light leading-tight text-gray-900">
+                To support research-led curatorial inquiry, international exchange, and public engagement with contemporary art from India.
+              </h2>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="py-24 px-6 md:px-12 bg-white">
+        <div className="container mx-auto max-w-5xl">
+          <div className="mb-16">
+            <span className="text-xs font-bold tracking-[0.2em] text-gray-500 uppercase block mb-4">About Us</span>
+            <h2 className="text-3xl md:text-4xl font-light leading-relaxed text-gray-900 mb-8">
+              The Saat Saath Arts Foundation is a New Delhi–based non-profit organisation established in 2010 as the non-profit arm of Nature Morte.
+            </h2>
+            <p className="text-gray-600 leading-loose text-lg font-light">
+              Founded by Aparajita Jain, the foundation was created to extend the gallery's commitment to research, education, and shared working practices beyond the commercial framework, with a focus on long-term cultural exchange and public engagement. Operating independently as a non-profit, the foundation advances critical dialogue between India and the wider world through contemporary visual art, curatorial research, and educational initiatives. Its programmes prioritise research-led engagement, institutional collaboration, and sustained inquiry rather than short-term, exhibition-driven visibility. The foundation works closely with international museums, biennales, cultural institutions, and independent practitioners, supporting curators and artists through grants, commissions, and site-responsive projects. Key initiatives include the Saat Saath Curatorial Research Grants and the development of The Sculpture Park Jaipur—a long-term public art project realised in partnership with the Government of Rajasthan.
+            </p>
+          </div>
+
+          <div className="mt-16 border-t border-gray-100 pt-16">
+            <h3 className="text-2xl font-semibold mb-10 text-gray-900">Leadership</h3>
+            <div className="space-y-12 max-w-4xl">
+              <div className="grid md:grid-cols-[300px_1fr] gap-12 items-start">
+                <div className="w-full aspect-[4/5] bg-gray-100 overflow-hidden rounded-lg">
+                  <img 
+                    src={aparajitaJainImage} 
+                    alt="Aparajita Jain" 
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <h4 className="text-2xl font-semibold text-gray-900">Aparajita Jain</h4>
+                  <p className="text-gray-500 text-sm uppercase tracking-[0.15em] mt-2 font-semibold">Founding Director</p>
+                </div>
+              </div>
+              <div className="grid md:grid-cols-[240px_1fr] gap-12 items-start">
+                <div className="w-full aspect-[4/5] bg-gray-100 overflow-hidden rounded-lg">
+                  <img 
+                    src={vidishaAggarwalImage} 
+                    alt="Vidisha Aggarwal" 
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900">Vidisha Aggarwal</h4>
+                  <p className="text-gray-500 text-sm uppercase tracking-[0.15em] mt-2 font-semibold">Head of Programs</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

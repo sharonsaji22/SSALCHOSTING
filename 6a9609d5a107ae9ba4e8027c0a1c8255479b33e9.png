@@ -1,0 +1,74 @@
+import React from 'react';
+import { Link } from 'react-router';
+import { ArrowLeft } from 'lucide-react';
+import initiative1Image from 'figma:asset/a446dd918aad792ead911d68245e822f68299d96.png';
+
+export function ConjecturesPaperSkyPage() {
+  return (
+    <section className="pt-32 pb-24 px-6 md:px-12 bg-white min-h-screen">
+      <div className="container mx-auto max-w-5xl">
+        <Link 
+          to="/programs" 
+          className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.15em] text-gray-500 hover:text-[#0000FF] transition-colors mb-12"
+        >
+          <ArrowLeft size={16} /> Back to Programs
+        </Link>
+
+        <div className="mb-12">
+          <span className="text-xs font-bold tracking-[0.2em] text-gray-500 uppercase block mb-4">Exhibition</span>
+          <h1 className="text-5xl md:text-6xl font-light mb-6 text-gray-900">Conjectures on a Paper Sky</h1>
+          <p className="text-2xl text-gray-600 font-light mb-8">
+            Jitish Kallat at Bikaner House, New Delhi
+          </p>
+          <p className="text-sm text-gray-500 uppercase tracking-[0.15em] font-semibold mb-8">
+            4–10 February 2026
+          </p>
+        </div>
+
+        <div className="mb-12">
+          <img 
+            src={initiative1Image} 
+            alt="Conjectures on a Paper Sky Exhibition" 
+            className="w-full aspect-[16/9] object-cover"
+          />
+        </div>
+        
+        <div className="space-y-8 text-gray-700 leading-relaxed text-lg max-w-4xl">
+          <p className="text-xl font-semibold text-gray-900">
+            Jitish Kallat's expansive exhibition brings together new and recent works exploring cosmic time, human perception, and contemporary anxieties.
+          </p>
+          
+          <p>
+            Curated by Alexandra Munroe, the exhibition features large-scale installations, paintings, and multimedia works that reflect on history, politics, and the human condition through poetic and philosophical lenses.
+          </p>
+          
+          <p>
+            The exhibition is presented at Bikaner House, a historic venue in New Delhi, in partnership with Saat Saath Arts Foundation.
+          </p>
+          
+          <div className="border-t border-gray-200 pt-8 mt-12">
+            <h2 className="text-2xl font-semibold mb-6 text-gray-900">Exhibition Details</h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-[0.15em] text-gray-500 mb-2">Venue</h3>
+                <p className="text-gray-900">Bikaner House, New Delhi</p>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-[0.15em] text-gray-500 mb-2">Dates</h3>
+                <p className="text-gray-900">4–10 February 2026</p>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-[0.15em] text-gray-500 mb-2">Curator</h3>
+                <p className="text-gray-900">Alexandra Munroe</p>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-[0.15em] text-gray-500 mb-2">Artist</h3>
+                <p className="text-gray-900">Jitish Kallat</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

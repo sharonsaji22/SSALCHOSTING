@@ -1,0 +1,235 @@
+import React, { useState } from 'react';
+import { X } from 'lucide-react';
+import { profileData } from '../data/profileData';
+
+export function GrantsPage() {
+  const [activeGrantTab, setActiveGrantTab] = useState('current');
+  const [selectedProfile, setSelectedProfile] = useState<string | null>(null);
+
+  return (
+    <>
+      <section 
+        className="pt-32 pb-24 px-6 md:px-12 min-h-screen relative"
+        style={{
+          backgroundImage: 'url(https://images.unsplash.com/photo-1646600950096-0489e2a461cc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxncmFudHMlMjBiYWNrZ3JvdW5kJTIwdGV4dHVyZSUyMHBhcGVyfGVufDF8fHx8MTc3MjY4NTc4Nnww&ixlib=rb-4.1.0&q=80&w=1080)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundAttachment: 'fixed'
+        }}
+      >
+        <div className="absolute inset-0 bg-white/90 backdrop-blur-sm"></div>
+        <div className="container mx-auto max-w-6xl relative z-10">
+          <div className="mb-12 text-center">
+            <span className="text-xs font-bold tracking-[0.2em] text-gray-500 uppercase block mb-4">Funding Opportunities</span>
+            <h1 className="text-5xl md:text-6xl font-light mb-6 text-gray-900">Grants</h1>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto font-light leading-relaxed">
+              Research-led curatorial grants supporting sustained engagement with contemporary art from India.
+            </p>
+          </div>
+
+          {/* Custom Tab Navigation */}
+          <div className="flex justify-center mb-16 border-b border-gray-300">
+            <button
+              onClick={() => setActiveGrantTab('current')}
+              className={`pb-4 px-10 text-sm uppercase tracking-[0.15em] transition-all font-semibold ${
+                activeGrantTab === 'current' 
+                  ? 'border-b-2 border-black text-black' 
+                  : 'text-gray-400 hover:text-[#0000FF]'
+              }`}
+            >
+              SSA-IAF Grant (Current)
+            </button>
+            <button
+              onClick={() => setActiveGrantTab('archive')}
+              className={`pb-4 px-10 text-sm uppercase tracking-[0.15em] transition-all font-semibold ${
+                activeGrantTab === 'archive' 
+                  ? 'border-b-2 border-black text-black' 
+                  : 'text-gray-400 hover:text-[#0000FF]'
+              }`}
+            >
+              Saat Saath Grant (Archive)
+            </button>
+          </div>
+
+          {/* Tab Content */}
+          <div className="bg-white/95 backdrop-blur-sm p-8 md:p-12 shadow-lg">
+            
+            {activeGrantTab === 'current' ? (
+              <div className="space-y-16 animate-fadeIn">
+                <div>
+                  <h2 className="text-3xl md:text-4xl font-light mb-8 text-gray-900">SSA-IAF Curatorial Research Grant (2025–ongoing)</h2>
+                  <div className="space-y-8 text-gray-700 leading-relaxed text-lg max-w-4xl">
+                    <p>
+                      The SSA-IAF Curatorial Research Grant, reimagined in 2025 through a partnership between Saat Saath Arts Foundation and India Art Fair, is a research-led residency designed to foster sustained engagement with India's contemporary art ecosystem.
+                    </p>
+                    <p>
+                      Awarded annually to one international curator, the grant prioritises long-term inquiry, dialogue, and institutional relationship-building over immediate exhibition outcomes.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-10">
+                  <div className="bg-gray-50 p-8 rounded-lg">
+                    <h3 className="text-xl font-semibold mb-4 text-gray-900">Grant Structure</h3>
+                    <p className="text-gray-600 leading-relaxed">
+                      The grant supports a fully funded two-week research residency anchored around India Art Fair and extending across multiple cities, institutions, studios, and cultural contexts in India. Support includes international airfare, domestic travel, accommodation, and logistical coordination. The research itinerary is developed in close dialogue with the curator's proposed focus.
+                    </p>
+                  </div>
+                  <div className="bg-gray-50 p-8 rounded-lg">
+                    <h3 className="text-xl font-semibold mb-4 text-gray-900">Eligibility</h3>
+                    <p className="text-gray-600 leading-relaxed">
+                      Open to curators practising professionally outside India, including independent, freelance, and institutionally affiliated curators, typically with 8–10 years of experience.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="border-t border-gray-200 pt-12">
+                   <h3 className="text-3xl font-light mb-10 text-gray-900">2025–26 Awardee</h3>
+                   <div className="flex flex-col md:flex-row gap-8 items-start bg-gray-50 p-8 rounded-lg">
+                     <div 
+                       className="w-full md:w-80 flex-shrink-0 cursor-pointer group"
+                       onClick={() => setSelectedProfile("Habda Rashid")}
+                     >
+                       <div className="w-full aspect-square bg-gray-200 overflow-hidden group-hover:shadow-xl transition-all duration-500">
+                          <img 
+                            src={profileData["Habda Rashid"].image} 
+                            alt="Habda Rashid" 
+                            className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" 
+                            onError={(e) => { (e.target as HTMLImageElement).src = "https://ui-avatars.com/api/?name=Habda+Rashid&background=e5e7eb&color=374151&size=512"; }}
+                          />
+                        </div>
+                      </div>
+                      <div className="flex-1">
+                        <h4 
+                          className="text-3xl font-semibold mb-2 text-gray-900 cursor-pointer hover:text-[#0000FF] transition-colors"
+                          onClick={() => setSelectedProfile("Habda Rashid")}
+                        >
+                          Habda Rashid
+                        </h4>
+                        <p className="text-sm text-gray-500 uppercase tracking-[0.15em] mb-6 font-semibold">
+                          {profileData["Habda Rashid"].role}
+                        </p>
+                        <p className="text-gray-700 leading-relaxed">
+                          {profileData["Habda Rashid"].text}
+                        </p>
+                      </div>
+                   </div>
+
+                   <h3 className="text-3xl font-light mb-10 mt-16 text-gray-900">2025–26 Jury</h3>
+                   <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+                     {['Jitish Kallat', 'Kamini Sawhney', 'Sandhini Poddar', 'Dhyandra Lawson', 'Nawar Al Qassimi'].map(name => (
+                       <div 
+                         key={name} 
+                         className="cursor-pointer group"
+                         onClick={() => setSelectedProfile(name)}
+                       >
+                         <div className="w-full aspect-square bg-gray-200 mb-3 overflow-hidden group-hover:shadow-xl transition-all duration-500">
+                            <img 
+                              src={profileData[name as keyof typeof profileData].image} 
+                              alt={name} 
+                              className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" 
+                              onError={(e) => { (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${name.replace(' ', '+')}&background=e5e7eb&color=374151&size=512`; }}
+                            />
+                          </div>
+                          <p className="text-sm font-semibold group-hover:text-[#0000FF] transition-colors text-center">{name}</p>
+                        </div>
+                      ))}
+                   </div>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-16 animate-fadeIn">
+                <div>
+                  <h2 className="text-3xl md:text-4xl font-light mb-8 text-gray-900">Saat Saath Curatorial Research Grant (2015–2024)</h2>
+                  <div className="space-y-8 text-gray-700 leading-relaxed text-lg max-w-4xl">
+                    <p>
+                      Established in 2015, the original Saat Saath Curatorial Research Grant was conceived by Aparajita Jain in collaboration with Diana Campbell Betancourt as one of the earliest research-first curatorial grants focused on India.
+                    </p>
+                    <p>
+                      At a time when international engagement with Indian contemporary art was largely exhibition-driven, the grant foregrounded research as an autonomous and critical curatorial process.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="bg-gray-50 p-8 rounded-lg max-w-4xl">
+                  <h3 className="text-xl font-semibold mb-4 text-gray-900">Structure & Administration</h3>
+                  <p className="text-gray-600 leading-relaxed">
+                    The grant supported international curators undertaking in-depth, self-directed research on Indian artists, practices, and contexts. Rather than prescribing outcomes, it enabled long-term institutional, scholarly, and curatorial engagements. For several editions, the programme was administered by Beth Citron, ensuring continuity, rigour, and international reach until 2024.
+                  </p>
+                </div>
+
+                <div className="border-t border-gray-200 pt-12">
+                   <h3 className="text-3xl font-light mb-6 text-gray-900">Select Awardees (2015–2024)</h3>
+                   <p className="text-gray-600 mb-10 leading-relaxed max-w-3xl">
+                     Including curators who worked in India and with Indian artists: Helen Pheby (Yorkshire Sculpture Park, Tate & Tate Britain, Brooklyn Museum, Jaipur Kendra), among others.
+                   </p>
+                   <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-12">
+                     {['Catherine David', 'Helen Lucy Pheby', 'Diana Freundl', 'Laura Raicovich', 'Dieter Roelstraete', 'Brett Littman', 'Lauren Cornell', 'Rachel Kent', 'Nora Lawrence'].map(name => (
+                       <div 
+                         key={name}
+                         className="cursor-pointer group"
+                         onClick={() => setSelectedProfile(name)}
+                       >
+                         <div className="w-full aspect-square bg-gray-200 mb-4 overflow-hidden group-hover:shadow-xl transition-all duration-500">
+                            <img 
+                              src={profileData[name as keyof typeof profileData].image} 
+                              alt={name} 
+                              className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" 
+                              onError={(e) => { (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${name.replace(' ', '+')}&background=e5e7eb&color=374151&size=512`; }}
+                            />
+                         </div>
+                         <p className="text-sm font-semibold group-hover:text-indigo-600 transition-colors text-center">{name}</p>
+                       </div>
+                     ))}
+                   </div>
+                </div>
+
+                <div className="border-t border-gray-200 pt-12">
+                  <h3 className="text-2xl font-semibold mb-6 text-gray-900">Legacy</h3>
+                  <p className="text-gray-700 leading-relaxed text-lg max-w-4xl">
+                    The original grant played a formative role in expanding sustained international curatorial engagement with Indian contemporary art, contributing to exhibitions, publications, acquisitions, and long-term institutional relationships worldwide.
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Profile Modal */}
+      {selectedProfile && profileData[selectedProfile as keyof typeof profileData] && (
+        <div className="fixed inset-0 bg-black/70 z-[60] flex items-center justify-center p-4 md:p-8 backdrop-blur-sm animate-fadeIn" onClick={() => setSelectedProfile(null)}>
+          <div className="bg-white max-w-4xl w-full rounded-2xl shadow-2xl overflow-hidden relative" onClick={e => e.stopPropagation()}>
+            <button 
+              onClick={() => setSelectedProfile(null)} 
+              className="absolute top-4 right-4 bg-gray-100 hover:bg-gray-200 p-2 rounded-full transition-colors text-gray-600 z-10"
+            >
+              <X size={20} />
+            </button>
+            <div className="p-8 md:p-12 flex flex-col md:flex-row gap-10 items-start">
+              <div className="w-full md:w-80 flex-shrink-0">
+                <div className="w-full aspect-square bg-gray-100 overflow-hidden">
+                  <img 
+                    src={profileData[selectedProfile as keyof typeof profileData].image} 
+                    alt={selectedProfile} 
+                    className="w-full h-full object-cover"
+                    onError={(e) => { (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${selectedProfile.replace(' ', '+')}&background=e5e7eb&color=374151&size=512`; }}
+                  />
+                </div>
+              </div>
+              <div className="flex-1">
+                <h3 className="text-3xl font-semibold mb-3 text-gray-900">{selectedProfile}</h3>
+                <p className="text-sm text-gray-500 uppercase tracking-[0.15em] mb-8 font-semibold">
+                  {profileData[selectedProfile as keyof typeof profileData].role}
+                </p>
+                <p className="text-gray-700 leading-relaxed text-lg">
+                  {profileData[selectedProfile as keyof typeof profileData].text}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

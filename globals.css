@@ -1,0 +1,313 @@
+import { useState } from 'react';
+import { MapPin, Plane, Train, Bus, Navigation } from 'lucide-react';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
+import { ImageWithFallback } from './figma/ImageWithFallback';
+
+type Location = 'jaigarh';
+
+const LOCATIONS = {
+  jaigarh: {
+    name: 'Jaigarh Fort',
+    coordinates: { lat: 26.9855, lng: 75.8515 },
+    address: 'Jaigarh Fort, Devisinghpura, Amer, Jaipur, Rajasthan 302001, India',
+    description: 'Experience contemporary sculpture in the magnificent setting of Jaigarh Fort, known as the Fort of Victory.'
+  }
+};
+
+export function SculpturePark() {
+  const [selectedLocation] = useState<Location>('jaigarh');
+  const [userLocation, setUserLocation] = useState({
+    address: '',
+    city: '',
+    country: ''
+  });
+  const [showDirections, setShowDirections] = useState(false);
+
+  const handleGetDirections = () => {
+    if (userLocation.address || userLocation.city || userLocation.country) {
+      setShowDirections(true);
+    }
+  };
+
+  const getGoogleMapsUrl = (mode: 'driving' | 'transit' | 'flying') => {
+    const destination = LOCATIONS[selectedLocation];
+    const origin = [userLocation.address, userLocation.city, userLocation.country]
+      .filter(Boolean)
+      .join(', ');
+    
+    if (mode === 'flying') {
+      // Open Google Flights or general search for flights
+      return `https://www.google.com/travel/flights?q=flights+to+jaipur+from+${encodeURIComponent(origin)}`;
+    }
+    
+    const travelMode = mode === 'transit' ? 'transit' : 'driving';
+    return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination.address)}&travelmode=${travelMode}`;
+  };
+
+  const openGoogleMaps = (mode: 'driving' | 'transit' | 'flying') => {
+    window.open(getGoogleMapsUrl(mode), '_blank');
+  };
+
+  return (
+    <section className="pt-24 pb-20">
+      <div className="container mx-auto px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-16">
+            <h2 className="text-5xl mb-6">Sculpture Park</h2>
+            <p className="text-gray-700 max-w-3xl text-lg">
+              Visit our sculpture park at two iconic locations in Jaipur. Plan your journey 
+              from anywhere in the world with comprehensive navigation options.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8 mb-16">
+            {/* Location Cards */}
+            <Card
+              className={`cursor-pointer transition-all ${
+                selectedLocation === 'jaigarh' ? 'ring-2 ring-black' : ''
+              }`}
+              onClick={() => setSelectedLocation('jaigarh')}
+            >
+              <CardHeader>
+                <div className="h-[400px] overflow-hidden mb-6 -mx-6 -mt-6">
+                  <ImageWithFallback
+                    src="https://images.unsplash.com/photo-1609137144813-7d9921338f24?w=800"
+                    alt="Jaigarh Fort"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <CardTitle className="text-3xl">Jaigarh Fort</CardTitle>
+                <CardDescription className="text-base">{LOCATIONS.jaigarh.description}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-start gap-2 text-gray-600">
+                  <MapPin className="w-4 h-4 mt-1 flex-shrink-0" />
+                  <span className="text-sm">{LOCATIONS.jaigarh.address}</span>
+                </div>
+              </CardContent>
+            </Card>
+
+
+          </div>
+
+          {/* Navigation Form */}
+          <Card className="mb-8">
+            <CardHeader>
+              <CardTitle>Plan Your Visit</CardTitle>
+              <CardDescription>
+                Enter your location details to get comprehensive navigation options including 
+                flights, trains, and local transportation to {LOCATIONS[selectedLocation].name}.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid md:grid-cols-3 gap-4 mb-6">
+                <div className="space-y-2">
+                  <Label htmlFor="address">Street Address / Area</Label>
+                  <Input
+                    id="address"
+                    placeholder="123 Main Street"
+                    value={userLocation.address}
+                    onChange={(e) =>
+                      setUserLocation({ ...userLocation, address: e.target.value })
+                    }
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="city">City</Label>
+                  <Input
+                    id="city"
+                    placeholder="New York"
+                    value={userLocation.city}
+                    onChange={(e) =>
+                      setUserLocation({ ...userLocation, city: e.target.value })
+                    }
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="country">Country</Label>
+                  <Input
+                    id="country"
+                    placeholder="United States"
+                    value={userLocation.country}
+                    onChange={(e) =>
+                      setUserLocation({ ...userLocation, country: e.target.value })
+                    }
+                  />
+                </div>
+              </div>
+              <Button onClick={handleGetDirections} className="w-full md:w-auto">
+                <Navigation className="w-4 h-4 mr-2" />
+                Get Navigation Options
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Navigation Options */}
+          {showDirections && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Choose Your Travel Method</CardTitle>
+                <CardDescription>
+                  Select the most convenient way to reach {LOCATIONS[selectedLocation].name} 
+                  from your location. Google Maps will provide detailed directions.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Tabs defaultValue="flights" className="w-full">
+                  <TabsList className="grid w-full grid-cols-3">
+                    <TabsTrigger value="flights">
+                      <Plane className="w-4 h-4 mr-2" />
+                      Flights
+                    </TabsTrigger>
+                    <TabsTrigger value="trains">
+                      <Train className="w-4 h-4 mr-2" />
+                      Trains & Transit
+                    </TabsTrigger>
+                    <TabsTrigger value="driving">
+                      <Bus className="w-4 h-4 mr-2" />
+                      Driving & Buses
+                    </TabsTrigger>
+                  </TabsList>
+                  
+                  <TabsContent value="flights" className="space-y-4">
+                    <div className="bg-gray-50 p-6 space-y-4">
+                      <div>
+                        <h4 className="mb-2">Air Travel</h4>
+                        <p className="text-gray-700 mb-4">
+                          Find flights to Jaipur International Airport (JAI), then travel to the 
+                          fort location. The airport is approximately 15-20 km from both forts.
+                        </p>
+                      </div>
+                      <Button onClick={() => openGoogleMaps('flying')} className="w-full">
+                        <Plane className="w-4 h-4 mr-2" />
+                        Search Flights on Google
+                      </Button>
+                      <p className="text-sm text-gray-600">
+                        After arriving at Jaipur Airport, you can take a taxi or local 
+                        transportation to reach {LOCATIONS[selectedLocation].name}.
+                      </p>
+                    </div>
+                  </TabsContent>
+                  
+                  <TabsContent value="trains" className="space-y-4">
+                    <div className="bg-gray-50 p-6 space-y-4">
+                      <div>
+                        <h4 className="mb-2">Train & Public Transit</h4>
+                        <p className="text-gray-700 mb-4">
+                          Get directions using trains, buses, and public transportation. 
+                          Google Maps will show you the best combination of transit options.
+                        </p>
+                      </div>
+                      <Button onClick={() => openGoogleMaps('transit')} className="w-full">
+                        <Train className="w-4 h-4 mr-2" />
+                        Open Transit Directions in Google Maps
+                      </Button>
+                      <p className="text-sm text-gray-600">
+                        Includes trains, local buses, metro, and walking directions to 
+                        reach {LOCATIONS[selectedLocation].name}.
+                      </p>
+                    </div>
+                  </TabsContent>
+                  
+                  <TabsContent value="driving" className="space-y-4">
+                    <div className="bg-gray-50 p-6 space-y-4">
+                      <div>
+                        <h4 className="mb-2">Driving Directions</h4>
+                        <p className="text-gray-700 mb-4">
+                          Get turn-by-turn driving directions to reach the sculpture park. 
+                          Suitable for personal vehicles, rental cars, or hired transportation.
+                        </p>
+                      </div>
+                      <Button onClick={() => openGoogleMaps('driving')} className="w-full">
+                        <Bus className="w-4 h-4 mr-2" />
+                        Open Driving Directions in Google Maps
+                      </Button>
+                      <p className="text-sm text-gray-600">
+                        Includes estimated travel time, distance, and real-time traffic 
+                        information for driving to {LOCATIONS[selectedLocation].name}.
+                      </p>
+                    </div>
+                  </TabsContent>
+                </Tabs>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Embedded Map */}
+          <Card className="mt-8">
+            <CardHeader>
+              <CardTitle>Location Map</CardTitle>
+              <CardDescription>
+                {LOCATIONS[selectedLocation].name} - View on Google Maps
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="aspect-video w-full overflow-hidden bg-gray-100">
+                <iframe
+                  width="100%"
+                  height="100%"
+                  frameBorder="0"
+                  style={{ border: 0 }}
+                  src={`https://www.google.com/maps/embed/v1/place?key=YOUR_GOOGLE_MAPS_API_KEY&q=${encodeURIComponent(
+                    LOCATIONS[selectedLocation].address
+                  )}&zoom=15`}
+                  allowFullScreen
+                  title={`Map of ${LOCATIONS[selectedLocation].name}`}
+                />
+              </div>
+              <div className="mt-4 p-4 bg-yellow-50 border border-yellow-200">
+                <p className="text-sm text-yellow-800">
+                  <strong>Setup Required:</strong> To enable the embedded map, replace 
+                  'YOUR_GOOGLE_MAPS_API_KEY' in the SculpturePark.tsx component with your 
+                  actual Google Maps API key. Get your API key from the{' '}
+                  <a
+                    href="https://console.cloud.google.com/google/maps-apis"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline"
+                  >
+                    Google Cloud Console
+                  </a>
+                  .
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Visitor Information */}
+          <div className="grid md:grid-cols-2 gap-8 mt-12">
+            <Card>
+              <CardHeader>
+                <CardTitle>Visiting Hours</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <p>Daily: 9:00 AM - 5:00 PM</p>
+                <p className="text-sm text-gray-600">
+                  Last entry at 4:30 PM. The park may close during special events or 
+                  adverse weather conditions.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Entry Information</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <p>Included with fort entry ticket</p>
+                <p className="text-sm text-gray-600">
+                  Standard fort entry fees apply. Please check with the fort authorities 
+                  for current ticket prices and any special exhibition charges.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
